@@ -74,6 +74,31 @@ cargo build --features xmlsec
 cargo test --features xmlsec
 ```
 
+## Making this work on windows using xmlsec and openssl
+1. Install [vcpkg](https://vcpkg.io/en/)
+2. Add these globally or for a specific shell
+```
+# root directory for vcpkg
+$env:VCPKG_ROOT = "C:\Users\brech\vcpkg" 
+
+# Tell cargo's pkg-config where to find the .pc files
+$env:PKG_CONFIG_PATH = "$env:VCPKG_ROOT\installed\x64-windows-static-md\lib\pkgconfig"
+
+# Add the vcpkg tools to your path 
+$env:PATH = "$env:VCPKG_ROOT\installed\x64-windows-static-md\tools\pkgconf;$env:PATH"
+
+$env:LIB = "$env:VCPKG_ROOT\installed\x64-windows-static-md\lib;" + $env:LIB
+```
+3. Install llvm (clang). Installing this with vcpkg didnt work, so I installed this with chocolately
+```
+choco install llvm
+```
+4. Install dependencies needed for this (might be too many here). `-static` so we can link statically, `-md` so we link against dynamic c runtime (rust default)
+```
+vcpkg install libxml2:x64-windows-static-md libxslt:x64-windows-static-md xmlsec:x64-windows-static-md openssl:x64-windows-static-md pkgconf:x64-windows-static-md
+```
+5. Running tests should work at this point
+
 # How do I use this library?
 
 You'll need these dependencies for this example
