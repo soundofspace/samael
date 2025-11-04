@@ -11,10 +11,12 @@ use super::xmlsec_internal;
 use std::ptr::null;
 use std::ptr::null_mut;
 
+type CRepr = i32;
+
 /// x509 key format.
 #[allow(dead_code)]
 #[allow(missing_docs)]
-#[repr(u32)]
+#[repr(CRepr)]
 pub enum XmlSecKeyFormat {
     Unknown = bindings::xmlSecKeyDataFormat_xmlSecKeyDataFormatUnknown,
     Binary = bindings::xmlSecKeyDataFormat_xmlSecKeyDataFormatBinary,
@@ -43,7 +45,7 @@ impl XmlSecKey {
             backend::xmlSecCryptoAppKeyLoadMemory(
                 buffer.as_ptr(),
                 buffer.len().try_into().expect("Key buffer length overflow"),
-                format as u32,
+                format as CRepr,
                 null(),
                 null_mut(),
                 null_mut(),
