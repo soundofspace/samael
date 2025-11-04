@@ -34,13 +34,16 @@ fn main() {
         };
 
         if !dynamic {
-            println!("cargo:rustc-link-lib=xmlsec1-openssl"); // -lxmlsec1-openssl
+            println!("cargo:rustc-link-lib=libxmlsec1-openssl"); // -lxmlsec1-openssl
         }
-        println!("cargo:rustc-link-lib=xmlsec1"); // -lxmlsec1
-        println!("cargo:rustc-link-lib=xml2"); // -lxml2
-        println!("cargo:rustc-link-lib=ssl"); // -lssl
-        println!("cargo:rustc-link-lib=crypto"); // -lcrypto
+        println!("cargo:rustc-link-lib=libxmlsec1"); // -lxmlsec1
+        println!("cargo:rustc-link-lib=libxml2"); // -lxml2
+        println!("cargo:rustc-link-lib=libssl"); // -lssl
+        println!("cargo:rustc-link-lib=libcrypto"); // -lcrypto
 
+        println!("cargo:rustc-link-lib=Advapi32");
+        println!("cargo:rustc-link-lib=Bcrypt");
+        println!("cargo:rustc-link-lib=Crypt32");
         if !path_bindings.exists() {
             PkgConfig::new()
                 .probe("xmlsec1")
@@ -63,8 +66,9 @@ fn main() {
 }
 
 fn fetch_xmlsec_config_flags() -> Vec<String> {
-    let out = Command::new("xmlsec1-config")
+    let out = Command::new("pkgconf.exe")
         .arg("--cflags")
+        .arg("xmlsec1")
         .output()
         .expect("Failed to get --cflags from xmlsec1-config. Is xmlsec1 installed?")
         .stdout;
@@ -73,8 +77,9 @@ fn fetch_xmlsec_config_flags() -> Vec<String> {
 }
 
 fn fetch_xmlsec_config_libs() -> Vec<String> {
-    let out = Command::new("xmlsec1-config")
+    let out = Command::new("pkgconf.exe")
         .arg("--libs")
+        .arg("xmlsec1")
         .output()
         .expect("Failed to get --libs from xmlsec1-config. Is xmlsec1 installed?")
         .stdout;
